@@ -1,0 +1,127 @@
+# Code Typewriter
+
+A Quarto extension for revealjs presentations. Give it two or more versions of a code block and it types the differences, top to bottom, with a cursor. Changed lines are edited in place, new lines are typed in, and removed lines are deleted. The aim is to draw the audience's eye to the code being written.
+
+## Installing
+
+```bash
+quarto add bergam0t/quarto-code-typewriter
+```
+
+This installs the extension under the `_extensions` subdirectory. If you're using version control, check this directory in.
+
+Then add the filter to your document or `_quarto.yml`:
+
+```yaml
+filters:
+  - code-typewriter
+```
+
+## Using
+
+Put the versions, in order, inside a `.code-typewriter` div:
+
+````markdown
+::: {.code-typewriter}
+```{.python}
+import streamlit as st
+
+st.slider("Pick a number", 0, 10)
+```
+
+```{.python}
+import streamlit as st
+
+chosen_value = st.slider("Pick a number", 0, 10)
+
+st.write(f"Chosen value: {chosen_value}")
+```
+:::
+````
+
+The first version shows when the slide appears. Each press of → (or click) plays the next version, like a fragment. ← snaps straight back to the previous version.
+
+Versions can come from files:
+
+````markdown
+::: {.code-typewriter}
+```{.python}
+{{< include code/before.py >}}
+```
+
+```{.python}
+{{< include code/after.py >}}
+```
+:::
+````
+
+## Options
+
+Set options on the div:
+
+| Attribute        | Default | Effect                                                                                       |
+|------------------|---------|----------------------------------------------------------------------------------------------|
+| `autoplay`       | `false` | Play every version through automatically when the slide is entered, instead of on each step. |
+| `emphasis`       | `true`  | Dim unchanged lines while typing and afterwards, as `code-line-numbers` does.                 |
+| `speed`          | `35`    | Milliseconds per typed character (with a little random variation). Deleting is twice as fast. |
+| `pause`          | `1500`  | With `autoplay`, milliseconds between versions.                                              |
+| `fragment-index` |         | The fragment index of the first step; later steps follow on from it.                         |
+
+```markdown
+::: {.code-typewriter autoplay="true" speed="50"}
+```
+
+To set the defaults for a whole document, use YAML:
+
+```yaml
+code-typewriter:
+  emphasis: false
+  speed: 50
+  autoplay: false
+  pause: 1500
+```
+
+## How it works
+
+The Lua filter leaves every version to Quarto, so each one is syntax-highlighted as usual. It then hides all but the first and adds an invisible fragment for each step. The script compares consecutive versions line by line:
+
+- A changed line keeps its matching start and end, and only the middle is deleted and retyped.
+- A new line is typed in. Its indentation appears at once.
+- A removed line is deleted back to nothing.
+
+The line being edited shows as plain text. Once it's finished, it switches to its highlighted version.
+
+Because the steps are real Reveal fragments, they:
+
+- mix with your other fragments in document order,
+- work with the fragment index in the URL,
+- appear on the slide all at once if you jump to it.
+
+The block reserves the height of its tallest version, so the slide doesn't jump as lines come and go. Quarto's copy button copies the version on screen.
+
+## Limitations
+
+- **revealjs only.** In other formats the block shows only its final version.
+- **Display blocks only.** Use `{.python}` blocks, not executed `{python}` cells.
+- **`code-line-numbers` is ignored** on the versions. Emphasis takes its place.
+- **Print view** (`?print-pdf`) shows the final version of each block.
+
+## Example
+
+[example.qmd](example.qmd) has a slide for each feature. Render it with:
+
+```bash
+quarto render example.qmd
+```
+
+## Generative AI use disclosure and policy
+
+This extension has been written with the help of Claude Opus 5.5.
+
+All AI-generated code will always be thoroughly reviewed and tested before inclusion.
+
+We are happy to accept AI-supported contributions to the extension, but reserve the right to reject wholly AI generated pull requests which are not felt to add value to the project.
+
+### A note about AI usage from Sammi
+
+I've been coding for over ten years, love the act of coding, and have significant concerns about the ethics and environmental impact of AI. However, I can't deny its utility as a solo maintainer when it comes to making all the features I want to include in my projects a reality. I hope you find these projects useful enough to help offset some of the downsides of AI, and will use them to help do some good in the world, or at least use them to claw back some of your time so you can spend more of it enjoying being human. For my part, I will continue to use AI critically and carefully, and I will try to make environmentally-conscious choices in my personal life to help balance the scales.

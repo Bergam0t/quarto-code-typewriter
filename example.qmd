@@ -1,0 +1,186 @@
+---
+title: "Code Typewriter"
+subtitle: "Typing the changes between versions of a code block"
+format: revealjs
+filters:
+  - code-typewriter
+---
+
+## Assigning a widget's value
+
+Press → to type the changes.
+
+::: {.code-typewriter}
+```{.python}
+import streamlit as st
+
+st.slider(
+    label="Pick a number",
+    min_value=0,
+    max_value=10,
+    value=2,
+    step=1
+)
+```
+
+```{.python}
+import streamlit as st
+
+chosen_value = st.slider(
+    label="Pick a number",
+    min_value=0,
+    max_value=10,
+    value=2,
+    step=1
+)
+
+st.write(f"Chosen value: {chosen_value}")
+```
+:::
+
+## Deleting as well as adding
+
+Lines that go are deleted; lines that change are edited in place.
+
+::: {.code-typewriter}
+```{.python}
+import streamlit as st
+
+st.slider(
+    label="Pick a number",
+    min_value=0,
+    max_value=10,
+    value=2,
+    step=1,
+)
+
+st.number_input(
+    label="Pick a number",
+    min_value=0,
+    max_value=10,
+    value=2,
+    step=1,
+)
+```
+
+```{.python}
+import streamlit as st
+
+chosen_value = st.slider(
+    label="Pick a number",
+    min_value=0,
+    max_value=10,
+    value=2,
+    step=1
+)
+
+st.write(f"Chosen value: {chosen_value}")
+```
+:::
+
+## Three versions
+
+Each → plays the next version; ← steps back.
+
+::: {.code-typewriter}
+```{.python}
+import streamlit as st
+
+name = st.text_input("What's your name?")
+```
+
+```{.python}
+import streamlit as st
+
+name = st.text_input("What's your name?")
+
+if name:
+    st.write(f"Hello, {name}!")
+```
+
+```{.python}
+import streamlit as st
+
+name = st.text_input("What's your name?")
+
+if name:
+    st.write(f"Hello, {name}!")
+else:
+    st.warning("Please enter your name")
+```
+:::
+
+## Autoplay
+
+This block plays through by itself when the slide appears.
+
+::: {.code-typewriter autoplay="true" pause="1000"}
+```{.python}
+total = 0
+```
+
+```{.python}
+total = 0
+
+for n in range(10):
+    total += n
+```
+
+```{.python}
+total = 0
+
+for n in range(10):
+    total += n
+
+print(total)
+```
+:::
+
+## Without emphasis
+
+`emphasis="false"`: unchanged lines aren't dimmed.
+
+::: {.code-typewriter emphasis="false" speed="60"}
+```{.python}
+def greet(name):
+    return "Hello " + name
+```
+
+```{.python}
+def greet(name: str) -> str:
+    return f"Hello {name}"
+```
+:::
+
+## Alongside other fragments
+
+:::: {.columns}
+
+::: {.column width="55%"}
+
+::: {.fragment}
+First, an ordinary fragment.
+:::
+
+::: {.code-typewriter}
+```{.python}
+import streamlit as st
+
+st.title("My app")
+```
+
+```{.python}
+import streamlit as st
+
+st.title("My app")
+st.header("A section")
+```
+:::
+
+:::
+
+::: {.column width="45%" .fragment}
+Then a fragment that comes after the typing.
+:::
+
+::::
