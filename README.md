@@ -1,6 +1,8 @@
 # Code Typewriter
 
-A Quarto extension for revealjs presentations. Give it two or more versions of a code block and it types the differences, top to bottom, with a cursor. Changed lines are edited in place, new lines are typed in, and removed lines are deleted. The aim is to draw the audience's eye to the code being written.
+A Quarto extension for revealjs presentations. Give it two or more versions of a code block and it types the differences, top to bottom, with a cursor. Changed lines are edited in place, new lines are typed in, and removed lines are deleted.
+
+The motivation for this extension was to use in slides teaching programming to beginners. Instead of presenting the finished block of code, you can more clearly step through it, helping to draw the eye to what is changing, giving time to talk through each new addition.
 
 ## Installing
 
