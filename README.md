@@ -110,7 +110,7 @@ The block reserves the height of its tallest version, so the slide doesn't jump 
 
 ## Example
 
-[example.qmd](example.qmd) has a slide for each feature. Render it with:
+[example.qmd](example.qmd) has a slide for each feature. [See it live](https://bergam0t.github.io/quarto-code-typewriter/), or render it yourself with:
 
 ```bash
 quarto render example.qmd
