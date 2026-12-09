@@ -1,0 +1,21 @@
+::: {.code-typewriter autoplay="true" pause="1000"}
+```{.python}
+total = 0
+```
+
+```{.python}
+total = 0
+
+for n in range(10):
+    total += n
+```
+
+```{.python}
+total = 0
+
+for n in range(10):
+    total += n
+
+print(total)
+```
+:::

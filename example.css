@@ -1,0 +1,16 @@
+/* Styles for the example deck only; not part of the extension */
+
+/* Keep the copyable source a little smaller than the code it produces */
+.reveal .ct-source div.sourceCode pre code {
+  font-size: 0.8em;
+}
+
+/* Long sources scroll rather than run off the slide; the copy button still
+   copies all of it */
+.reveal .panel-tabset .ct-source div.sourceCode pre code {
+  max-height: 340px;
+}
+
+.reveal #options table {
+  font-size: 0.8em;
+}

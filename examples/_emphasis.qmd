@@ -1,0 +1,11 @@
+::: {.code-typewriter emphasis="false" speed="60"}
+```{.python}
+def greet(name):
+    return "Hello " + name
+```
+
+```{.python}
+def greet(name: str) -> str:
+    return f"Hello {name}"
+```
+:::

@@ -1,187 +1,174 @@
 ---
 title: "Code Typewriter"
 subtitle: "Typing the changes between versions of a code block"
-format: revealjs
+format:
+  revealjs:
+    css: example.css
 filters:
   - code-typewriter
   - fragment-toggle
 ---
 
-## Assigning a widget's value
+<!--
+Each example's markup lives in examples/, and is included twice: once to run,
+and once inside a code block so it can be read and copied. That way the source
+shown always matches what's on the slide.
+-->
 
-Press → to type the changes.
+## The basics {#basics}
 
-::: {.code-typewriter}
-```{.python}
-import streamlit as st
-
-st.slider(
-    label="Pick a number",
-    min_value=0,
-    max_value=10,
-    value=2,
-    step=1
-)
-```
-
-```{.python}
-import streamlit as st
-
-chosen_value = st.slider(
-    label="Pick a number",
-    min_value=0,
-    max_value=10,
-    value=2,
-    step=1
-)
-
-st.write(f"Chosen value: {chosen_value}")
-```
-:::
-
-## Deleting as well as adding
-
-Lines that go are deleted; lines that change are edited in place.
-
-::: {.code-typewriter}
-```{.python}
-import streamlit as st
-
-st.slider(
-    label="Pick a number",
-    min_value=0,
-    max_value=10,
-    value=2,
-    step=1,
-)
-
-st.number_input(
-    label="Pick a number",
-    min_value=0,
-    max_value=10,
-    value=2,
-    step=1,
-)
-```
-
-```{.python}
-import streamlit as st
-
-chosen_value = st.slider(
-    label="Pick a number",
-    min_value=0,
-    max_value=10,
-    value=2,
-    step=1
-)
-
-st.write(f"Chosen value: {chosen_value}")
-```
-:::
-
-## Three versions
-
-Each → plays the next version; ← steps back.
-
-::: {.code-typewriter}
-```{.python}
-import streamlit as st
-
-name = st.text_input("What's your name?")
-```
-
-```{.python}
-import streamlit as st
-
-name = st.text_input("What's your name?")
-
-if name:
-    st.write(f"Hello, {name}!")
-```
-
-```{.python}
-import streamlit as st
-
-name = st.text_input("What's your name?")
-
-if name:
-    st.write(f"Hello, {name}!")
-else:
-    st.warning("Please enter your name")
-```
-:::
-
-## Autoplay
-
-This block plays through by itself when the slide appears.
-
-::: {.code-typewriter autoplay="true" pause="1000"}
-```{.python}
-total = 0
-```
-
-```{.python}
-total = 0
-
-for n in range(10):
-    total += n
-```
-
-```{.python}
-total = 0
-
-for n in range(10):
-    total += n
-
-print(total)
-```
-:::
-
-## Without emphasis
-
-`emphasis="false"`: unchanged lines aren't dimmed.
-
-::: {.code-typewriter emphasis="false" speed="60"}
-```{.python}
-def greet(name):
-    return "Hello " + name
-```
-
-```{.python}
-def greet(name: str) -> str:
-    return f"Hello {name}"
-```
-:::
-
-## Alongside other fragments
+Put two or more versions of a code block in a `.code-typewriter` div. Press → to type the changes.
 
 :::: {.columns}
 
-::: {.column width="55%"}
-
-::: {.fragment}
-First, an ordinary fragment.
+::: {.column width="50%" .ct-source}
+````markdown
+{{< include examples/_basics.qmd >}}
+````
 :::
 
-::: {.code-typewriter}
-```{.python}
-import streamlit as st
-
-st.title("My app")
-```
-
-```{.python}
-import streamlit as st
-
-st.title("My app")
-st.header("A section")
-```
-:::
-
-:::
-
-::: {.column width="45%" .fragment}
-Then a fragment that comes after the typing.
+::: {.column width="50%"}
+{{< include examples/_basics.qmd >}}
 :::
 
 ::::
+
+## Options {#options .smaller}
+
+Set these on the `.code-typewriter` div.
+
+| Attribute        | Default | Effect                                          | Example                                |
+|------------------|---------|-------------------------------------------------|----------------------------------------|
+| `autoplay`       | `false` | Play through by itself when the slide is entered | [Autoplay](#/autoplay)                 |
+| `pause`          | `1500`  | With `autoplay`, milliseconds between versions  | [Autoplay](#/autoplay)                 |
+| `emphasis`       | `true`  | Dim the lines that haven't changed              | [Without emphasis](#/without-emphasis) |
+| `speed`          | `35`    | Milliseconds per typed character                | [Without emphasis](#/without-emphasis) |
+| `fragment-index` |         | The fragment index of the first step            | [Fragment index](#/fragment-index)     |
+
+All but `fragment-index` can be set for the whole document in YAML:
+
+```yaml
+code-typewriter:
+  speed: 50
+```
+
+## Assigning a widget's value {#assign}
+
+Press → to type the changes.
+
+::: {.panel-tabset}
+### Slide
+{{< include examples/_assign.qmd >}}
+
+### Source
+
+::: {.ct-source}
+````markdown
+{{< include examples/_assign.qmd >}}
+````
+:::
+:::
+
+## Deleting as well as adding {#delete}
+
+Lines that go are deleted; lines that change are edited in place.
+
+::: {.panel-tabset}
+### Slide
+{{< include examples/_delete.qmd >}}
+
+### Source
+
+::: {.ct-source}
+````markdown
+{{< include examples/_delete.qmd >}}
+````
+:::
+:::
+
+## Three versions {#three-versions}
+
+Each → plays the next version; ← steps back.
+
+::: {.panel-tabset}
+### Slide
+{{< include examples/_three-versions.qmd >}}
+
+### Source
+
+::: {.ct-source}
+````markdown
+{{< include examples/_three-versions.qmd >}}
+````
+:::
+:::
+
+## Autoplay {#autoplay}
+
+`autoplay="true"` means this block plays through by itself when the slide appears.
+
+You can configure the pause with the pause parameter - here it's `pause="1000"`
+
+::: {.panel-tabset}
+### Slide
+{{< include examples/_autoplay.qmd >}}
+
+### Source
+
+::: {.ct-source}
+````markdown
+{{< include examples/_autoplay.qmd >}}
+````
+:::
+:::
+
+## Without emphasis {#without-emphasis}
+
+`emphasis="false"`: unchanged lines aren't dimmed. `speed="60"` types more slowly than the default.
+
+::: {.panel-tabset}
+### Slide
+{{< include examples/_emphasis.qmd >}}
+
+### Source
+
+::: {.ct-source}
+````markdown
+{{< include examples/_emphasis.qmd >}}
+````
+:::
+:::
+
+## Fragment index {#fragment-index}
+
+`fragment-index` places the typing among other fragments, like a fragment's own index.
+
+::: {.panel-tabset}
+### Slide
+{{< include examples/_fragment-index.qmd >}}
+
+### Source
+
+::: {.ct-source}
+````markdown
+{{< include examples/_fragment-index.qmd >}}
+````
+:::
+:::
+
+## Alongside other fragments {#fragments}
+
+Without an index, the typing steps take their place in document order.
+
+::: {.panel-tabset}
+### Slide
+{{< include examples/_fragments.qmd >}}
+
+### Source
+
+::: {.ct-source}
+````markdown
+{{< include examples/_fragments.qmd >}}
+````
+:::
+:::

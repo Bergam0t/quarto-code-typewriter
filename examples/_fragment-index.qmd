@@ -1,0 +1,17 @@
+::: {.code-typewriter fragment-index="1"}
+```{.python}
+def area(width, height):
+    return width * height
+```
+
+```{.python}
+def area(width, height):
+    if width < 0 or height < 0:
+        raise ValueError("Sizes can't be negative")
+    return width * height
+```
+:::
+
+::: {.fragment fragment-index="1"}
+This note shares the typing step's index, so it appears as the typing starts.
+:::

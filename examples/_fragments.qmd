@@ -1,0 +1,30 @@
+:::: {.columns}
+
+::: {.column width="55%"}
+
+::: {.fragment}
+First, an ordinary fragment.
+:::
+
+::: {.code-typewriter}
+```{.python}
+import streamlit as st
+
+st.title("My app")
+```
+
+```{.python}
+import streamlit as st
+
+st.title("My app")
+st.header("A section")
+```
+:::
+
+:::
+
+::: {.column width="45%" .fragment}
+Then a fragment that comes after the typing.
+:::
+
+::::

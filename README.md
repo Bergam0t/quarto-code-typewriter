@@ -63,19 +63,19 @@ Versions can come from files:
 
 Set options on the div:
 
-| Attribute        | Default | Effect                                                                                       |
-|------------------|---------|----------------------------------------------------------------------------------------------|
-| `autoplay`       | `false` | Play every version through automatically when the slide is entered, instead of on each step. |
-| `emphasis`       | `true`  | Dim unchanged lines while typing and afterwards, as `code-line-numbers` does.                 |
-| `speed`          | `35`    | Milliseconds per typed character (with a little random variation). Deleting is twice as fast. |
-| `pause`          | `1500`  | With `autoplay`, milliseconds between versions.                                              |
-| `fragment-index` |         | The fragment index of the first step; later steps follow on from it.                         |
+| Attribute        | Default | Effect                                                                                       | Example |
+|------------------|---------|----------------------------------------------------------------------------------------------|---------|
+| `autoplay`       | `false` | Play every version through automatically when the slide is entered, instead of on each step. | [Autoplay](https://bergam0t.github.io/quarto-code-typewriter/#/autoplay) |
+| `emphasis`       | `true`  | Dim unchanged lines while typing and afterwards, as `code-line-numbers` does.                 | [Without emphasis](https://bergam0t.github.io/quarto-code-typewriter/#/without-emphasis) |
+| `speed`          | `35`    | Milliseconds per typed character (with a little random variation). Deleting is twice as fast. | [Without emphasis](https://bergam0t.github.io/quarto-code-typewriter/#/without-emphasis) |
+| `pause`          | `1500`  | With `autoplay`, milliseconds between versions.                                              | [Autoplay](https://bergam0t.github.io/quarto-code-typewriter/#/autoplay) |
+| `fragment-index` |         | The fragment index of the first step; later steps follow on from it.                         | [Fragment index](https://bergam0t.github.io/quarto-code-typewriter/#/fragment-index) |
 
 ```markdown
 ::: {.code-typewriter autoplay="true" speed="50"}
 ```
 
-To set the defaults for a whole document, use YAML:
+To set the defaults for a whole document, use YAML. Every option but `fragment-index` can be set this way:
 
 ```yaml
 code-typewriter:
@@ -131,7 +131,9 @@ When steps are switched back on, the slide on screen stays complete. Other slide
 
 ## Example
 
-[example.qmd](example.qmd) has a slide for each feature. [See it live](https://bergam0t.github.io/quarto-code-typewriter/), or render it yourself. It uses fragment-toggle, which isn't included in this repository, so install that once first:
+[example.qmd](example.qmd) has a slide for each feature. [See it live](https://bergam0t.github.io/quarto-code-typewriter/), or render it yourself. Each slide has a **Source** tab with the markup that makes it, ready to copy. That markup lives in [examples/](examples/), and the deck includes each file twice: once to run, and once to show.
+
+The deck uses fragment-toggle, which isn't included in this repository, so install that once first:
 
 ```bash
 quarto add bergam0t/quarto-fragment-toggle

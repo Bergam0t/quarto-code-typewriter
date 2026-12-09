@@ -36,6 +36,7 @@ jobs:
         run: |
           mkdir -p _site
           cp example.html _site/index.html
+          cp example.css _site/example.css
           cp -r example_files _site/example_files
 
       - name: Upload Pages artifact
