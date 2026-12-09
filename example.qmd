@@ -4,6 +4,7 @@ subtitle: "Typing the changes between versions of a code block"
 format: revealjs
 filters:
   - code-typewriter
+  - fragment-toggle
 ---
 
 ## Assigning a widget's value

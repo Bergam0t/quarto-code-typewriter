@@ -103,18 +103,38 @@ Because the steps are real Reveal fragments, they:
 
 The block reserves the height of its tallest version, so the slide doesn't jump as lines come and go. Quarto's copy button copies the version on screen.
 
+## Works with fragment-toggle
+
+[fragment-toggle](https://github.com/bergam0t/quarto-fragment-toggle) lets a reader switch a deck's steps off, so every slide shows complete (press <kbd>A</kbd>). Add both filters:
+
+```bash
+quarto add bergam0t/quarto-fragment-toggle
+```
+
+```yaml
+filters:
+  - code-typewriter
+  - fragment-toggle
+```
+
+While steps are off, every block shows its final version and nothing types, including `autoplay` blocks. A block that is typing when steps are switched off jumps straight to its final version.
+
+When steps are switched back on, the slide on screen stays complete. Other slides step through as usual, and an `autoplay` block plays again the next time its slide is entered.
+
 ## Limitations
 
 - **revealjs only.** In other formats the block shows only its final version.
 - **Display blocks only.** Use `{.python}` blocks, not executed `{python}` cells.
 - **`code-line-numbers` is ignored** on the versions. Emphasis takes its place.
 - **Print view** (`?print-pdf`) shows the final version of each block.
+- **`?fragments=false` without fragment-toggle** shows the final version of each block, but steps can't be switched back on while the deck is open.
 
 ## Example
 
-[example.qmd](example.qmd) has a slide for each feature. [See it live](https://bergam0t.github.io/quarto-code-typewriter/), or render it yourself with:
+[example.qmd](example.qmd) has a slide for each feature. [See it live](https://bergam0t.github.io/quarto-code-typewriter/), or render it yourself. It uses fragment-toggle, which isn't included in this repository, so install that once first:
 
 ```bash
+quarto add bergam0t/quarto-fragment-toggle
 quarto render example.qmd
 ```
 

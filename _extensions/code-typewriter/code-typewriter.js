@@ -399,10 +399,11 @@
       return this.steps.filter((s) => s.classList.contains("visible")).length;
     }
 
-    // Show the state the fragments imply, without animating
-    sync() {
+    // Show the state the fragments imply, without animating. With `final`
+    // (steps switched off by fragment-toggle), show the last version instead
+    sync(final = false) {
       this.cancel();
-      this.render(this.autoplay ? 0 : this.visibleSteps());
+      this.render(final ? this.last : this.autoplay ? 0 : this.visibleSteps());
     }
 
     onStepChange() {
@@ -456,20 +457,27 @@
       return;
     }
 
+    // Steps switched off (by fragment-toggle, or `?fragments=false`): every
+    // fragment is visible and none of their events fire, so show each block's
+    // final version and don't animate. Checked live, since it can change
+    const stepsOff = () => deck.getConfig().fragments === false;
+
+    const onSlideOf = (t, slide) => t.slide === slide || (t.slide && t.slide.contains(slide));
+
     const byStep = new Map();
     instances.forEach((t) => {
       t.steps.forEach((s) => byStep.set(s, t));
-      t.sync();
+      t.sync(stepsOff());
     });
 
     const onSlide = (slide) => {
       instances.forEach((t) => {
-        if (t.slide === slide || (t.slide && t.slide.contains(slide))) {
+        if (onSlideOf(t, slide)) {
           t.measure();
-          if (t.autoplay) t.play();
-          else t.sync();
+          if (t.autoplay && !stepsOff()) t.play();
+          else t.sync(stepsOff());
         } else if (t.el.classList.contains("ct-busy") || t.autoplay) {
-          t.sync();
+          t.sync(stepsOff());
         }
       });
     };
@@ -478,6 +486,8 @@
     onSlide(deck.getCurrentSlide());
 
     const onFragments = (event) => {
+      // None should arrive while steps are off, but don't act on any that do
+      if (stepsOff()) return;
       const touched = new Set();
       (event.fragments || [event.fragment]).forEach((f) => {
         const t = byStep.get(f);
@@ -488,6 +498,20 @@
 
     deck.on("fragmentshown", onFragments);
     deck.on("fragmenthidden", onFragments);
+
+    // fragment-toggle switched steps off or on. Off: every block jumps to its
+    // final version, stopping any animation. On: fragment-toggle keeps the
+    // current slide complete (its `fragmentshown` has already arrived), so
+    // autoplay blocks there stay final rather than replay; everything else
+    // follows its fragments again, and autoplay blocks play on the next visit
+    deck.on("fragmentstoggled", (event) => {
+      const current = deck.getCurrentSlide();
+      instances.forEach((t) => {
+        if (!event.enabled) t.sync(true);
+        else if (t.autoplay && onSlideOf(t, current)) return;
+        else t.sync();
+      });
+    });
 
     // Fonts or layout settling can change the line height
     deck.on("resize", () => {

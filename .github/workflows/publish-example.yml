@@ -24,6 +24,11 @@ jobs:
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
 
+      # Installed here rather than committed, so `quarto add` of this repo
+      # doesn't install fragment-toggle too
+      - name: Install fragment-toggle for the example
+        run: quarto add bergam0t/quarto-fragment-toggle --no-prompt
+
       - name: Render example slides
         run: quarto render example.qmd
 
