@@ -1,0 +1,12 @@
+::: {.code-typewriter typed-scope="line" typed-color="#c0392b" typed-css="font-style: italic" typed-lasts="2000"}
+```{.python}
+def greet(name):
+    return "Hello " + name
+```
+
+```{.python}
+def greet(name: str) -> str:
+    print("Greeting", name)
+    return f"Hello {name}"
+```
+:::

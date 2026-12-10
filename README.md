@@ -70,6 +70,12 @@ Set options on the div:
 | `speed`          | `35`    | Milliseconds per typed character (with a little random variation). Deleting is twice as fast. | [Without emphasis](https://bergam0t.github.io/quarto-code-typewriter/#/without-emphasis) |
 | `pause`          | `1500`  | With `autoplay`, milliseconds between versions.                                              | [Autoplay](https://bergam0t.github.io/quarto-code-typewriter/#/autoplay) |
 | `fragment-index` |         | The fragment index of the first step; later steps follow on from it.                         | [Fragment index](https://bergam0t.github.io/quarto-code-typewriter/#/fragment-index) |
+| `typed-bold`     | `false` | Make the typed code bold.                                                                    | [Styling typed code](https://bergam0t.github.io/quarto-code-typewriter/#/typed-style) |
+| `typed-color`    |         | A CSS colour for the typed code. It replaces the syntax colours.                               | [Whole lines](https://bergam0t.github.io/quarto-code-typewriter/#/typed-line) |
+| `typed-highlight`|         | A background behind the typed code: `true` for a translucent yellow, or any CSS colour.        | [Styling typed code](https://bergam0t.github.io/quarto-code-typewriter/#/typed-style) |
+| `typed-css`      |         | Any CSS declarations for the typed code, e.g. `"font-style: italic"`. It is applied after the options above, so it wins over them. | [Whole lines](https://bergam0t.github.io/quarto-code-typewriter/#/typed-line) |
+| `typed-scope`    | `chars` | `chars` styles only the characters typed. `line` styles each changed or new line in full.    | [Whole lines](https://bergam0t.github.io/quarto-code-typewriter/#/typed-line) |
+| `typed-lasts`    | `step`  | `step` keeps the style until the next version starts typing. `typing` shows it only while characters appear. A number fades it out that many milliseconds after typing ends. | [Whole lines](https://bergam0t.github.io/quarto-code-typewriter/#/typed-line) |
 
 ```markdown
 ::: {.code-typewriter autoplay="true" speed="50"}
@@ -83,7 +89,24 @@ code-typewriter:
   speed: 50
   autoplay: false
   pause: 1500
+  typed-bold: true
+  typed-highlight: true
 ```
+
+## Styling the typed code
+
+By default, typed code looks like the rest of the block once it's finished. The `typed-*` options make it stand out:
+
+```markdown
+::: {.code-typewriter typed-bold="true" typed-highlight="true" typed-lasts="2000"}
+```
+
+- Indentation is never styled, in either scope.
+- Deleted code isn't styled.
+- To turn off a document default on one block, set the option to `"none"` (or `"false"`), for example `typed-color="none"`.
+- The style is applied to each syntax token on its own, so it can override token colours. CSS that draws a box, such as borders or padding, is drawn around each token separately.
+- With a fade, colours and backgrounds fade smoothly. Other properties, such as bold, switch off at once.
+- To style the typed code in your own stylesheet, use the `.ct-typed` class. Those rules switch off at once when a fade ends; they don't fade gradually.
 
 ## How it works
 
@@ -93,7 +116,7 @@ The Lua filter leaves every version to Quarto, so each one is syntax-highlighted
 - A new line is typed in. Its indentation appears at once.
 - A removed line is deleted back to nothing.
 
-The line being edited shows as plain text. Once it's finished, it switches to its highlighted version.
+The line being edited shows as plain text. Once it's finished, it switches to its highlighted version. The `typed-*` style is then applied again to the same characters.
 
 Because the steps are real Reveal fragments, they:
 

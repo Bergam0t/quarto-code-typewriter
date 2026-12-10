@@ -35,8 +35,18 @@
   }
 }
 
+/* Typed code. Its style is set inline from the typed-* options; this lets it
+   fade when typed-lasts is a time */
+.reveal .code-typewriter .ct-mark {
+  transition: color 0.6s ease, background-color 0.6s ease;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal .code-typewriter .ct-caret {
     animation: none;
+  }
+
+  .reveal .code-typewriter .ct-mark {
+    transition: none;
   }
 }

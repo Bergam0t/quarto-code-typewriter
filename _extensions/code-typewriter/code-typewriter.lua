@@ -22,8 +22,18 @@ local defaults = {
   autoplay = false,
   emphasis = true,
   speed = 35,
-  pause = 1500
+  pause = 1500,
+  ["typed-bold"] = false,
+  ["typed-color"] = "",
+  ["typed-highlight"] = "",
+  ["typed-css"] = "",
+  ["typed-scope"] = "chars",
+  ["typed-lasts"] = "step"
 }
+
+local string_options = { "typed-color", "typed-highlight", "typed-css", "typed-scope", "typed-lasts" }
+
+local default_highlight = "rgba(255, 213, 0, 0.35)"
 
 local function is_true(value)
   if value == nil then
@@ -65,6 +75,16 @@ local function read_options(meta)
     defaults.emphasis = is_true(options["emphasis"])
   end
 
+  if options["typed-bold"] ~= nil then
+    defaults["typed-bold"] = is_true(options["typed-bold"])
+  end
+
+  for _, name in ipairs(string_options) do
+    if options[name] ~= nil then
+      defaults[name] = pandoc.utils.stringify(options[name])
+    end
+  end
+
   defaults.speed = to_number(options["speed"], defaults.speed)
   defaults.pause = to_number(options["pause"], defaults.pause)
 
@@ -88,6 +108,72 @@ local function number_option(el, name)
   el.attributes[name] = nil
 
   return to_number(value, defaults[name])
+end
+
+local function string_option(el, name)
+  local value = el.attributes[name]
+  el.attributes[name] = nil
+
+  if value == nil then
+    return defaults[name]
+  end
+
+  return value
+end
+
+-- "", "none" and "false" switch a style off, so a block can clear a default
+local function is_off(value)
+  value = (value or ""):match("^%s*(.-)%s*$")
+  return value == "" or value == "none" or value == "false"
+end
+
+-- The CSS for the typed code, from the core options and then the custom CSS
+local function typed_style(bold, color, highlight, css)
+  local declarations = {}
+
+  if bold then
+    table.insert(declarations, "font-weight: bold")
+  end
+
+  if not is_off(color) then
+    table.insert(declarations, "color: " .. color)
+  end
+
+  if not is_off(highlight) then
+    if highlight == "true" then
+      highlight = default_highlight
+    end
+    table.insert(declarations, "background-color: " .. highlight)
+  end
+
+  if not is_off(css) then
+    table.insert(declarations, (css:gsub("[%s;]+$", "")))
+  end
+
+  return table.concat(declarations, "; ")
+end
+
+local function typed_scope(value)
+  if value == "chars" or value == "line" then
+    return value
+  end
+
+  quarto.log.warning("code-typewriter: typed-scope should be 'chars' or 'line', not '" .. value .. "'")
+  return "chars"
+end
+
+local function typed_lasts(value)
+  if value == "step" or value == "typing" then
+    return value
+  end
+
+  local ms = tonumber(value)
+  if ms ~= nil and ms >= 0 then
+    return tostring(ms)
+  end
+
+  quarto.log.warning("code-typewriter: typed-lasts should be 'step', 'typing' or a number of milliseconds, not '" .. value .. "'")
+  return "step"
 end
 
 local function code_typewriter(el)
@@ -117,7 +203,7 @@ local function code_typewriter(el)
 
   quarto.doc.add_html_dependency({
     name = "code-typewriter",
-    version = "0.2.0",
+    version = "0.3.0",
     scripts = { { path = "code-typewriter.js", afterBody = true } },
     stylesheets = { "code-typewriter.css" }
   })
@@ -126,6 +212,14 @@ local function code_typewriter(el)
   local emphasis = bool_option(el, "emphasis")
   local speed = number_option(el, "speed")
   local pause = number_option(el, "pause")
+  local style = typed_style(
+    bool_option(el, "typed-bold"),
+    string_option(el, "typed-color"),
+    string_option(el, "typed-highlight"),
+    string_option(el, "typed-css")
+  )
+  local scope = typed_scope(string_option(el, "typed-scope"))
+  local lasts = typed_lasts(string_option(el, "typed-lasts"))
   local fragment_index = tonumber(el.attributes["fragment-index"] or "")
   el.attributes["fragment-index"] = nil
 
@@ -163,6 +257,9 @@ local function code_typewriter(el)
   el.attributes["data-ct-emphasis"] = tostring(emphasis)
   el.attributes["data-ct-speed"] = tostring(speed)
   el.attributes["data-ct-pause"] = tostring(pause)
+  el.attributes["data-ct-typed-style"] = style
+  el.attributes["data-ct-typed-scope"] = scope
+  el.attributes["data-ct-typed-lasts"] = lasts
 
   return el
 end

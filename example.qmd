@@ -44,6 +44,9 @@ Set these on the `.code-typewriter` div.
 | `emphasis`       | `true`  | Dim the lines that haven't changed              | [Without emphasis](#/without-emphasis) |
 | `speed`          | `35`    | Milliseconds per typed character                | [Without emphasis](#/without-emphasis) |
 | `fragment-index` |         | The fragment index of the first step            | [Fragment index](#/fragment-index)     |
+| `typed-bold`, `typed-color`, `typed-highlight`, `typed-css` | | Style the typed code | [Styling typed code](#/typed-style) |
+| `typed-scope`    | `chars` | Style only what's typed, or the whole `line`    | [Whole lines](#/typed-line)            |
+| `typed-lasts`    | `step`  | Keep the style until the next step, only while `typing`, or fade it after some ms | [Whole lines](#/typed-line) |
 
 All but `fragment-index` can be set for the whole document in YAML:
 
@@ -135,6 +138,40 @@ You can configure the pause with the pause parameter - here it's `pause="1000"`
 ::: {.ct-source}
 ````markdown
 {{< include examples/_emphasis.qmd >}}
+````
+:::
+:::
+
+## Styling typed code {#typed-style}
+
+`typed-bold="true"` and `typed-highlight="true"` pick out exactly what was typed.
+
+::: {.panel-tabset}
+### Slide
+{{< include examples/_typed-style.qmd >}}
+
+### Source
+
+::: {.ct-source}
+````markdown
+{{< include examples/_typed-style.qmd >}}
+````
+:::
+:::
+
+## Whole lines, fading {#typed-line}
+
+`typed-scope="line"` styles every changed line in full. `typed-lasts="2000"` fades the colour 2 seconds after typing ends. `typed-css` takes any CSS.
+
+::: {.panel-tabset}
+### Slide
+{{< include examples/_typed-line.qmd >}}
+
+### Source
+
+::: {.ct-source}
+````markdown
+{{< include examples/_typed-line.qmd >}}
 ````
 :::
 :::
