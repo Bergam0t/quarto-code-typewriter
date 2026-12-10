@@ -1,0 +1,33 @@
+::: {.code-typewriter}
+```{.python}
+import streamlit as st
+
+name = st.text_input("What's your name?")
+```
+
+Ask for a name.
+
+```{.python}
+import streamlit as st
+
+name = st.text_input("What's your name?")
+
+if name:
+    st.write(f"Hello, {name}!")
+```
+
+Greet them, but only once they've typed something: `name` is `""` until then.
+
+```{.python}
+import streamlit as st
+
+name = st.text_input("What's your name?")
+
+if name:
+    st.write(f"Hello, {name}!")
+else:
+    st.warning("Please enter your name")
+```
+
+Until there's a name, say what's missing.
+:::

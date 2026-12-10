@@ -17,6 +17,10 @@
 -- shown, the rest are hidden and read by code-typewriter.js, which animates
 -- from one version to the next on each fragment step (or automatically, with
 -- autoplay="true").
+--
+-- Markdown written after a code block is the caption of that version. The
+-- caption follows the version being typed; with steps off, in print and in
+-- other formats, every caption is listed under the final code.
 
 local defaults = {
   autoplay = false,
@@ -176,25 +180,71 @@ local function typed_lasts(value)
   return "step"
 end
 
+-- An HTML comment isn't part of a caption
+local function is_comment(block)
+  return block.t == "RawBlock" and block.format == "html" and block.text:match("^%s*<!%-%-.-%-%->%s*$") ~= nil
+end
+
+-- Pair each code block with the blocks that follow it, its caption
+local function read_versions(el)
+  local versions = {}
+  local stray = false
+
+  for _, block in ipairs(el.content) do
+    if block.t == "CodeBlock" then
+      table.insert(versions, { block = block, caption = {} })
+    elseif not is_comment(block) then
+      if #versions == 0 then
+        stray = true
+      else
+        table.insert(versions[#versions].caption, block)
+      end
+    end
+  end
+
+  if stray and #versions > 0 then
+    quarto.log.warning("code-typewriter: content before the first code block is ignored")
+  end
+
+  return versions
+end
+
+local function captions_of(versions)
+  local captions = {}
+  for _, version in ipairs(versions) do
+    if #version.caption > 0 then
+      table.insert(captions, version.caption)
+    end
+  end
+
+  return captions
+end
+
 local function code_typewriter(el)
   if not el.classes:includes("code-typewriter") then
     return nil
   end
 
-  local versions = {}
-  for _, block in ipairs(el.content) do
-    if block.t == "CodeBlock" then
-      table.insert(versions, block)
-    end
-  end
+  local versions = read_versions(el)
 
   if #versions == 0 then
     return nil
   end
 
-  -- Outside revealjs there is nothing to animate with: show the final version
+  local captions = captions_of(versions)
+
+  -- Outside revealjs there is nothing to animate with: show the final version,
+  -- then every caption
   if not quarto.doc.is_format("revealjs") then
-    return versions[#versions]
+    local blocks = pandoc.Blocks({ versions[#versions].block })
+
+    if #captions == 1 then
+      blocks:extend(captions[1])
+    elseif #captions > 1 then
+      blocks:insert(pandoc.OrderedList(captions))
+    end
+
+    return blocks
   end
 
   if #versions < 2 then
@@ -203,7 +253,7 @@ local function code_typewriter(el)
 
   quarto.doc.add_html_dependency({
     name = "code-typewriter",
-    version = "0.3.0",
+    version = "0.4.0",
     scripts = { { path = "code-typewriter.js", afterBody = true } },
     stylesheets = { "code-typewriter.css" }
   })
@@ -225,7 +275,9 @@ local function code_typewriter(el)
 
   local content = {}
 
-  for i, block in ipairs(versions) do
+  for i, version in ipairs(versions) do
+    local block = version.block
+
     -- Quarto's line-highlight plugin would rewrite these blocks; emphasis
     -- does that job here instead
     block.attributes["code-line-numbers"] = nil
@@ -250,6 +302,29 @@ local function code_typewriter(el)
 
       table.insert(content, pandoc.Div({}, pandoc.Attr("", { "fragment", "ct-step" }, attributes)))
     end
+  end
+
+  -- One caption per version, empty ones included, so their positions match the
+  -- version numbers the script uses
+  if #captions > 0 then
+    local boxes = {}
+
+    for i, version in ipairs(versions) do
+      local classes = { "ct-caption" }
+      if #version.caption == 0 then
+        table.insert(classes, "ct-empty")
+      end
+
+      local attributes = { ["data-ct-version"] = tostring(i - 1) }
+      table.insert(boxes, pandoc.Div(version.caption, pandoc.Attr("", classes, attributes)))
+    end
+
+    local classes = { "ct-captions" }
+    if #captions == 1 then
+      table.insert(classes, "ct-single")
+    end
+
+    table.insert(content, pandoc.Div(boxes, pandoc.Attr("", classes)))
   end
 
   el.content = content

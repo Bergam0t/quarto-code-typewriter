@@ -7,6 +7,9 @@
 //     <div class="ct-version">            ...highlighted v1 (the live block)
 //     <div class="ct-version ct-hidden">  ...highlighted v2, v3, ...
 //     <div class="fragment ct-step" data-ct-step="1"></div>  (one per step)
+//     <div class="ct-captions">           only if there are captions
+//       <div class="ct-caption" data-ct-version="0">  (one per version)
+//     </div>
 //   </div>
 //
 // Each version's <code> holds one <span id="cbN-M"> per line, which is what
@@ -231,6 +234,15 @@
         );
       }
 
+      this.captionBox = container.querySelector(":scope > .ct-captions");
+      this.captions = [];
+      if (this.captionBox) {
+        this.captionBox.setAttribute("aria-live", "polite");
+        this.captionBox.querySelectorAll(":scope > .ct-caption").forEach((c) => {
+          this.captions[Number(c.dataset.ctVersion)] = c;
+        });
+      }
+
       this.slide = container.closest("section");
       this.current = 0;
       this.token = 0;
@@ -240,6 +252,19 @@
 
     get last() {
       return this.versions.length - 1;
+    }
+
+    // ---- Captions
+
+    showCaption(version) {
+      this.captions.forEach((c, v) => c.classList.toggle("ct-current", v === version));
+    }
+
+    // Complete (steps switched off, or printing) lists every caption. It isn't
+    // part of render(): stepping to the last version still shows only its own
+    setComplete(on) {
+      this.el.classList.toggle("ct-complete", on);
+      if (this.captionBox) this.captionBox.setAttribute("aria-live", on ? "off" : "polite");
     }
 
     // ---- Rendering a whole version instantly
@@ -306,6 +331,7 @@
       this.code.classList.toggle("has-line-highlights", emphasise);
       this.el.classList.remove("ct-busy");
       this.current = version;
+      this.showCaption(version);
 
       this.fadeToken++;
       if (marked) {
@@ -315,17 +341,28 @@
       }
     }
 
-    // Reserve the height of the tallest version, so the slide doesn't jump
+    // Reserve the height of the tallest version and caption, so the slide doesn't jump
     // about as lines come and go. Only possible once the slide is laid out
     measure() {
       if (this.measured || this.el.classList.contains("ct-busy")) return;
       if (!this.code.offsetHeight) return;
       const current = this.current;
       let tallest = 0;
+      let tallestCaption = 0;
+      // Captions are measured one at a time, as they show when stepping
+      const complete = this.el.classList.contains("ct-complete");
+      this.el.classList.remove("ct-complete");
       // Marked, in case the typed-code style changes the size of the text
       for (let v = 0; v < this.versions.length; v++) {
         this.render(v, true, false);
         tallest = Math.max(tallest, this.code.offsetHeight);
+        if (this.captionBox) {
+          tallestCaption = Math.max(tallestCaption, this.captionBox.offsetHeight);
+        }
+      }
+      this.el.classList.toggle("ct-complete", complete);
+      if (this.captionBox) {
+        this.captionBox.style.setProperty("--ct-caption-height", tallestCaption + "px");
       }
       this.code.style.boxSizing = "border-box";
       this.code.style.minHeight = tallest + "px";
@@ -436,7 +473,10 @@
     async animate(from, to) {
       this.cancel();
       const token = this.token;
+      this.setComplete(false);
       this.render(from, false);
+      // The caption changes as typing starts, not once it's finished
+      this.showCaption(to);
       this.el.classList.add("ct-busy");
       this.busyTarget = to;
 
@@ -522,6 +562,7 @@
     // (steps switched off by fragment-toggle), show the last version instead
     sync(final = false) {
       this.cancel();
+      this.setComplete(final);
       this.render(final ? this.last : this.autoplay ? 0 : this.visibleSteps());
     }
 
@@ -539,6 +580,7 @@
     async play() {
       this.cancel();
       const token = this.token;
+      this.setComplete(false);
       this.render(0);
       try {
         await this.sleep(Math.min(this.pause, 800), token);
@@ -573,7 +615,10 @@
 
     if (printing) {
       // Keep the typed-code style for printing, rather than fade it
-      instances.forEach((t) => t.render(t.last, true, false));
+      instances.forEach((t) => {
+        t.setComplete(true);
+        t.render(t.last, true, false);
+      });
       return;
     }
 
@@ -640,6 +685,7 @@
         if (t.el.classList.contains("ct-busy")) return;
         t.measured = false;
         t.code.style.minHeight = "";
+        if (t.captionBox) t.captionBox.style.removeProperty("--ct-caption-height");
         if (t.slide === slide) t.measure();
       });
     });

@@ -59,6 +59,41 @@ Versions can come from files:
 :::
 ````
 
+## Captions
+
+Write ordinary markdown after a code block, inside the div, and it becomes the caption of the version above it:
+
+````markdown
+::: {.code-typewriter}
+```{.python}
+name = st.text_input("What's your name?")
+```
+
+Ask for a name.
+
+```{.python}
+name = st.text_input("What's your name?")
+
+if name:
+    st.write(f"Hello, {name}!")
+```
+
+Greet them, but only once they've typed something: `name` is `""` until then.
+:::
+````
+
+While stepping, the caption under the block belongs to the version on screen. It changes as the next version starts typing, and ← takes it back with the code. With `autoplay`, captions follow along. A version with no caption leaves the space empty. The block reserves the height of its tallest caption, and screen readers announce each new one.
+
+Where nothing is typed, you get the final version followed by every caption, as a numbered list. If only one version has a caption, it isn't numbered. This applies:
+
+- with steps switched off (see [fragment-toggle](#works-with-fragment-toggle) below),
+- in print view (`?print-pdf`),
+- in other formats, such as HTML or PDF.
+
+Anything before the first code block in the div is ignored, with a warning.
+
+See [the captions example](https://bergam0t.github.io/quarto-code-typewriter/#/captions).
+
 ## Options
 
 Set options on the div:
@@ -116,6 +151,8 @@ The Lua filter leaves every version to Quarto, so each one is syntax-highlighted
 - A new line is typed in. Its indentation appears at once.
 - A removed line is deleted back to nothing.
 
+Captions are written into the page alongside the versions, and the script shows the one that matches.
+
 The line being edited shows as plain text. Once it's finished, it switches to its highlighted version. The `typed-*` style is then applied again to the same characters.
 
 Because the steps are real Reveal fragments, they:
@@ -140,13 +177,13 @@ filters:
   - fragment-toggle
 ```
 
-While steps are off, every block shows its final version and nothing types, including `autoplay` blocks. A block that is typing when steps are switched off jumps straight to its final version.
+While steps are off, every block shows its final version and nothing types, including `autoplay` blocks. Captions show as a numbered list. A block that is typing when steps are switched off jumps straight to its final version.
 
 When steps are switched back on, the slide on screen stays complete. Other slides step through as usual, and an `autoplay` block plays again the next time its slide is entered.
 
 ## Limitations
 
-- **revealjs only.** In other formats the block shows only its final version.
+- **revealjs only.** In other formats the block shows only its final version, with its captions.
 - **Display blocks only.** Use `{.python}` blocks, not executed `{python}` cells.
 - **`code-line-numbers` is ignored** on the versions. Emphasis takes its place.
 - **Print view** (`?print-pdf`) shows the final version of each block.

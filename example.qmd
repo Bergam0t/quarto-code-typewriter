@@ -35,7 +35,7 @@ Put two or more versions of a code block in a `.code-typewriter` div. Press → 
 
 ## Options {#options}
 
-::: {style='font-size: 62%;'}
+::: {style='font-size: 58%;'}
 
 Set these on the `.code-typewriter` div.
 
@@ -49,6 +49,8 @@ Set these on the `.code-typewriter` div.
 | `typed-bold`, `typed-color`, `typed-highlight`, `typed-css` | | Style the typed code | [Styling typed code](#/typed-style) |
 | `typed-scope`    | `chars` | Style only what's typed, or the whole `line`    | [Whole lines](#/typed-line)            |
 | `typed-lasts`    | `step`  | Keep the style until the next step, only while `typing`, or fade it after some ms | [Whole lines](#/typed-line) |
+
+Markdown after a code block [captions that version](#/captions).
 
 All but `fragment-index` can be set for the whole document in YAML:
 
@@ -114,6 +116,27 @@ Each → plays the next version; ← steps back.
 {{< include examples/_three-versions.qmd >}}
 ````
 :::
+:::
+
+## Captions {#captions}
+
+::: {style='font-size: 85%;'}
+
+Text after a code block is its caption. Press <kbd>A</kbd> to see every caption at once.
+
+::: {.panel-tabset}
+### Slide
+{{< include examples/_captions.qmd >}}
+
+### Source
+
+::: {.ct-source}
+````markdown
+{{< include examples/_captions.qmd >}}
+````
+:::
+:::
+
 :::
 
 ## Autoplay {#autoplay}
