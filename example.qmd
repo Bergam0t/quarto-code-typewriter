@@ -9,13 +9,13 @@ filters:
   - fragment-toggle
 ---
 
+## The basics {#basics}
+
 <!--
 Each example's markup lives in examples/, and is included twice: once to run,
 and once inside a code block so it can be read and copied. That way the source
 shown always matches what's on the slide.
 -->
-
-## The basics {#basics}
 
 Put two or more versions of a code block in a `.code-typewriter` div. Press → to type the changes.
 
@@ -33,7 +33,9 @@ Put two or more versions of a code block in a `.code-typewriter` div. Press → 
 
 ::::
 
-## Options {#options .smaller}
+## Options {#options}
+
+::: {style='font-size: 62%;'}
 
 Set these on the `.code-typewriter` div.
 
@@ -55,6 +57,9 @@ code-typewriter:
   speed: 50
 ```
 
+:::
+
+
 ## Assigning a widget's value {#assign}
 
 Press → to type the changes.
@@ -74,6 +79,9 @@ Press → to type the changes.
 
 ## Deleting as well as adding {#delete}
 
+::: {style='font-size: 85%;'}
+
+
 Lines that go are deleted; lines that change are edited in place.
 
 ::: {.panel-tabset}
@@ -87,6 +95,8 @@ Lines that go are deleted; lines that change are edited in place.
 {{< include examples/_delete.qmd >}}
 ````
 :::
+:::
+
 :::
 
 ## Three versions {#three-versions}
