@@ -264,6 +264,8 @@
       );
 
       const live = versionEls[0];
+      this.box = live;
+      this.fit = container.dataset.ctFit === "true";
       this.code = live.querySelector("pre code");
       const first = lineSpans(this.code)[0];
       this.idPrefix = first ? first.id.replace(/-\d+$/, "") : "ct";
@@ -416,13 +418,17 @@
     }
 
     // Reserve the height of the tallest version and caption, so the slide doesn't jump
-    // about as lines come and go. Only possible once the slide is laid out
+    // about as lines come and go. With fit-width, also fix the width at the
+    // widest version's. Only possible once the slide is laid out
     measure() {
       if (this.measured || this.el.classList.contains("ct-busy")) return;
       if (!this.code.offsetHeight) return;
       const current = this.current;
       let tallest = 0;
       let tallestCaption = 0;
+      let widest = 0;
+      // Unset, the version box shrinks to fit the version in it
+      this.el.style.removeProperty("--ct-code-width");
       // Captions are measured one at a time, as they show when stepping
       const complete = this.el.classList.contains("ct-complete");
       this.el.classList.remove("ct-complete");
@@ -430,6 +436,7 @@
       for (let v = 0; v < this.versions.length; v++) {
         this.render(v, true, false);
         tallest = Math.max(tallest, this.code.offsetHeight);
+        if (this.fit) widest = Math.max(widest, this.box.offsetWidth);
         if (this.captionBox) {
           tallestCaption = Math.max(tallestCaption, this.captionBox.offsetHeight);
         }
@@ -440,6 +447,8 @@
       }
       this.code.style.boxSizing = "border-box";
       this.code.style.minHeight = tallest + "px";
+      // A pixel spare, as offsetWidth rounds: a fraction short would scroll
+      if (this.fit) this.el.style.setProperty("--ct-code-width", widest + 1 + "px");
       this.render(current);
       this.measured = true;
     }
@@ -767,6 +776,7 @@
         if (t.el.classList.contains("ct-busy")) return;
         t.measured = false;
         t.code.style.minHeight = "";
+        t.el.style.removeProperty("--ct-code-width");
         if (t.captionBox) t.captionBox.style.removeProperty("--ct-caption-height");
         if (t.slide === slide) t.measure();
       });

@@ -52,6 +52,8 @@ Set these on the `.code-typewriter` div.
 | `typed-css` | CSS declarations, `none` | `none` | Any other styling | [Whole lines](#/typed-line) |
 | `typed-scope` | `chars`, `line` | `chars` | Style what's typed, or the whole line | [Whole lines](#/typed-line) |
 | `typed-lasts` | `step`, `typing`, `always`, milliseconds | `step` | How long the style stays | [Keeping the style](#/typed-always) |
+| `fit-width` | `true`, `false` | `false` | Size the window to the widest version | [Fitting the width](#/fit-width) |
+| `fit-align` | `left`, `center` | `left` | With `fit-width`, where the window sits | [Fitting the width](#/fit-width) |
 
 Markdown after a code block [captions that version](#/captions).
 
@@ -225,6 +227,23 @@ You can configure the pause with the pause parameter - here it's `pause="1000"`
 ::: {.ct-source}
 ````markdown
 {{< include examples/_typed-always.qmd >}}
+````
+:::
+:::
+
+## Fitting the width {#fit-width}
+
+`fit-width="true"` makes the window as wide as the widest version, from the first step. `fit-align="center"` centres it.
+
+::: {.panel-tabset}
+### Slide
+{{< include examples/_fit-width.qmd >}}
+
+### Source
+
+::: {.ct-source}
+````markdown
+{{< include examples/_fit-width.qmd >}}
 ````
 :::
 :::

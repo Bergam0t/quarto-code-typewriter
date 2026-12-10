@@ -1,0 +1,16 @@
+::: {.code-typewriter fit-width="true" fit-align="center"}
+```{.python}
+total = 0
+```
+
+```{.python}
+total = 0
+for n in range(10):
+    total += n
+```
+
+```{.python}
+total = sum(range(10))
+print(f"The total of the numbers from 0 to 9 is {total}")
+```
+:::

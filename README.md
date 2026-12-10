@@ -111,6 +111,8 @@ Set options on the div:
 | `typed-css` | any CSS declarations, `none` | `none` | Any other styling, e.g. `"font-style: italic"`. It is applied after the options above, so it wins over them. | [Whole lines](https://bergam0t.github.io/quarto-code-typewriter/#/typed-line) |
 | `typed-scope` | `chars`, `line` | `chars` | `chars` styles only the characters typed. `line` styles each changed or new line in full. | [Whole lines](https://bergam0t.github.io/quarto-code-typewriter/#/typed-line) |
 | `typed-lasts` | `step`, `typing`, `always`, milliseconds | `step` | How long the style stays. `step`: until the next version starts typing. `typing`: only while characters appear. `always`: through every later step. A number: fades out that long after typing ends. | [Whole lines](https://bergam0t.github.io/quarto-code-typewriter/#/typed-line), [Keeping the style](https://bergam0t.github.io/quarto-code-typewriter/#/typed-always) |
+| `fit-width` | `true`, `false` | `false` | Make the window as wide as the widest version, instead of the full width of the slide. It keeps that width at every step, and is never wider than the slide. | [Fitting the width](https://bergam0t.github.io/quarto-code-typewriter/#/fit-width) |
+| `fit-align` | `left`, `center` | `left` | With `fit-width`, where the window sits. `centre` works too. | [Fitting the width](https://bergam0t.github.io/quarto-code-typewriter/#/fit-width) |
 
 ```markdown
 ::: {.code-typewriter autoplay="true" speed="50"}
@@ -126,6 +128,8 @@ code-typewriter:
   pause: 1500
   typed-bold: true
   typed-highlight: true
+  fit-width: true
+  fit-align: center
 ```
 
 ## Styling the typed code
@@ -162,7 +166,7 @@ Because the steps are real Reveal fragments, they:
 - work with the fragment index in the URL,
 - appear on the slide all at once if you jump to it.
 
-The block reserves the height of its tallest version, so the slide doesn't jump as lines come and go. Quarto's copy button copies the version on screen.
+The block reserves the height of its tallest version, so the slide doesn't jump as lines come and go. With `fit-width`, it likewise takes the width of its widest version. Quarto's copy button copies the version on screen.
 
 ## Works with fragment-toggle
 
