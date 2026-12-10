@@ -167,7 +167,7 @@ local function typed_scope(value)
 end
 
 local function typed_lasts(value)
-  if value == "step" or value == "typing" then
+  if value == "step" or value == "typing" or value == "always" then
     return value
   end
 
@@ -176,7 +176,7 @@ local function typed_lasts(value)
     return tostring(ms)
   end
 
-  quarto.log.warning("code-typewriter: typed-lasts should be 'step', 'typing' or a number of milliseconds, not '" .. value .. "'")
+  quarto.log.warning("code-typewriter: typed-lasts should be 'step', 'typing', 'always' or a number of milliseconds, not '" .. value .. "'")
   return "step"
 end
 
@@ -253,7 +253,7 @@ local function code_typewriter(el)
 
   quarto.doc.add_html_dependency({
     name = "code-typewriter",
-    version = "0.4.0",
+    version = "0.5.0",
     scripts = { { path = "code-typewriter.js", afterBody = true } },
     stylesheets = { "code-typewriter.css" }
   })

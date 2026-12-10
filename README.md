@@ -98,19 +98,19 @@ See [the captions example](https://bergam0t.github.io/quarto-code-typewriter/#/c
 
 Set options on the div:
 
-| Attribute        | Default | Effect                                                                                       | Example |
-|------------------|---------|----------------------------------------------------------------------------------------------|---------|
-| `autoplay`       | `false` | Play every version through automatically when the slide is entered, instead of on each step. | [Autoplay](https://bergam0t.github.io/quarto-code-typewriter/#/autoplay) |
-| `emphasis`       | `true`  | Dim unchanged lines while typing and afterwards, as `code-line-numbers` does.                 | [Without emphasis](https://bergam0t.github.io/quarto-code-typewriter/#/without-emphasis) |
-| `speed`          | `35`    | Milliseconds per typed character (with a little random variation). Deleting is twice as fast. | [Without emphasis](https://bergam0t.github.io/quarto-code-typewriter/#/without-emphasis) |
-| `pause`          | `1500`  | With `autoplay`, milliseconds between versions.                                              | [Autoplay](https://bergam0t.github.io/quarto-code-typewriter/#/autoplay) |
-| `fragment-index` |         | The fragment index of the first step; later steps follow on from it.                         | [Fragment index](https://bergam0t.github.io/quarto-code-typewriter/#/fragment-index) |
-| `typed-bold`     | `false` | Make the typed code bold.                                                                    | [Styling typed code](https://bergam0t.github.io/quarto-code-typewriter/#/typed-style) |
-| `typed-color`    |         | A CSS colour for the typed code. It replaces the syntax colours.                               | [Whole lines](https://bergam0t.github.io/quarto-code-typewriter/#/typed-line) |
-| `typed-highlight`|         | A background behind the typed code: `true` for a translucent yellow, or any CSS colour.        | [Styling typed code](https://bergam0t.github.io/quarto-code-typewriter/#/typed-style) |
-| `typed-css`      |         | Any CSS declarations for the typed code, e.g. `"font-style: italic"`. It is applied after the options above, so it wins over them. | [Whole lines](https://bergam0t.github.io/quarto-code-typewriter/#/typed-line) |
-| `typed-scope`    | `chars` | `chars` styles only the characters typed. `line` styles each changed or new line in full.    | [Whole lines](https://bergam0t.github.io/quarto-code-typewriter/#/typed-line) |
-| `typed-lasts`    | `step`  | `step` keeps the style until the next version starts typing. `typing` shows it only while characters appear. A number fades it out that many milliseconds after typing ends. | [Whole lines](https://bergam0t.github.io/quarto-code-typewriter/#/typed-line) |
+| Attribute | Values | Default | Effect | Example |
+|---|---|---|---|---|
+| `autoplay` | `true`, `false` | `false` | Play every version through automatically when the slide is entered, instead of on each step. | [Autoplay](https://bergam0t.github.io/quarto-code-typewriter/#/autoplay) |
+| `emphasis` | `true`, `false` | `true` | Dim unchanged lines while typing and afterwards, as `code-line-numbers` does. | [Without emphasis](https://bergam0t.github.io/quarto-code-typewriter/#/without-emphasis) |
+| `speed` | milliseconds | `35` | Time per typed character (with a little random variation). Deleting is twice as fast. | [Without emphasis](https://bergam0t.github.io/quarto-code-typewriter/#/without-emphasis) |
+| `pause` | milliseconds | `1500` | With `autoplay`, the time between versions. | [Autoplay](https://bergam0t.github.io/quarto-code-typewriter/#/autoplay) |
+| `fragment-index` | a whole number |  | The fragment index of the first step; later steps follow on from it. | [Fragment index](https://bergam0t.github.io/quarto-code-typewriter/#/fragment-index) |
+| `typed-bold` | `true`, `false` | `false` | Make the typed code bold. | [Styling typed code](https://bergam0t.github.io/quarto-code-typewriter/#/typed-style) |
+| `typed-color` | any CSS colour, `none` | `none` | The colour of the typed code. It replaces the syntax colours. | [Whole lines](https://bergam0t.github.io/quarto-code-typewriter/#/typed-line) |
+| `typed-highlight` | `true`, any CSS colour, `none`, `false` | `none` | A background behind the typed code. `true` is a translucent yellow. | [Styling typed code](https://bergam0t.github.io/quarto-code-typewriter/#/typed-style) |
+| `typed-css` | any CSS declarations, `none` | `none` | Any other styling, e.g. `"font-style: italic"`. It is applied after the options above, so it wins over them. | [Whole lines](https://bergam0t.github.io/quarto-code-typewriter/#/typed-line) |
+| `typed-scope` | `chars`, `line` | `chars` | `chars` styles only the characters typed. `line` styles each changed or new line in full. | [Whole lines](https://bergam0t.github.io/quarto-code-typewriter/#/typed-line) |
+| `typed-lasts` | `step`, `typing`, `always`, milliseconds | `step` | How long the style stays. `step`: until the next version starts typing. `typing`: only while characters appear. `always`: through every later step. A number: fades out that long after typing ends. | [Whole lines](https://bergam0t.github.io/quarto-code-typewriter/#/typed-line), [Keeping the style](https://bergam0t.github.io/quarto-code-typewriter/#/typed-always) |
 
 ```markdown
 ::: {.code-typewriter autoplay="true" speed="50"}
@@ -138,6 +138,7 @@ By default, typed code looks like the rest of the block once it's finished. The 
 
 - Indentation is never styled, in either scope.
 - Deleted code isn't styled.
+- With `typed-lasts="always"`, the style builds up from step to step. Anything you typed earlier keeps it until it's deleted or retyped, and ← shows only what had built up by that version. With `emphasis` on, earlier typing on an unchanged line is dimmed along with the line; set `emphasis="false"` to keep it all at full strength.
 - To turn off a document default on one block, set the option to `"none"` (or `"false"`), for example `typed-color="none"`.
 - The style is applied to each syntax token on its own, so it can override token colours. CSS that draws a box, such as borders or padding, is drawn around each token separately.
 - With a fade, colours and backgrounds fade smoothly. Other properties, such as bold, switch off at once.

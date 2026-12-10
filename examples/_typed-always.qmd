@@ -1,0 +1,24 @@
+::: {.code-typewriter typed-bold="true" typed-highlight="true" typed-lasts="always"}
+```{.python}
+def greet(name):
+    return "Hello " + name
+```
+
+```{.python}
+def greet(name):
+    message = "Hello " + name
+    return message
+```
+
+```{.python}
+def greet(name: str) -> str:
+    message = "Hello " + name
+    return message
+```
+
+```{.python}
+def greet(name: str) -> str:
+    message = f"Hello {name}"
+    return message
+```
+:::

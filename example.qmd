@@ -39,16 +39,19 @@ Put two or more versions of a code block in a `.code-typewriter` div. Press → 
 
 Set these on the `.code-typewriter` div.
 
-| Attribute        | Default | Effect                                          | Example                                |
-|------------------|---------|-------------------------------------------------|----------------------------------------|
-| `autoplay`       | `false` | Play through by itself when the slide is entered | [Autoplay](#/autoplay)                 |
-| `pause`          | `1500`  | With `autoplay`, milliseconds between versions  | [Autoplay](#/autoplay)                 |
-| `emphasis`       | `true`  | Dim the lines that haven't changed              | [Without emphasis](#/without-emphasis) |
-| `speed`          | `35`    | Milliseconds per typed character                | [Without emphasis](#/without-emphasis) |
-| `fragment-index` |         | The fragment index of the first step            | [Fragment index](#/fragment-index)     |
-| `typed-bold`, `typed-color`, `typed-highlight`, `typed-css` | | Style the typed code | [Styling typed code](#/typed-style) |
-| `typed-scope`    | `chars` | Style only what's typed, or the whole `line`    | [Whole lines](#/typed-line)            |
-| `typed-lasts`    | `step`  | Keep the style until the next step, only while `typing`, or fade it after some ms | [Whole lines](#/typed-line) |
+| Attribute | Values | Default | Effect | Example |
+|-----------------|-----------------------------|---------|--------------------------------------|----------------------|
+| `autoplay` | `true`, `false` | `false` | Play by itself on entering the slide | [Autoplay](#/autoplay) |
+| `pause` | milliseconds | `1500` | With `autoplay`, time between versions | [Autoplay](#/autoplay) |
+| `emphasis` | `true`, `false` | `true` | Dim the lines that haven't changed | [Without emphasis](#/without-emphasis) |
+| `speed` | milliseconds | `35` | Time per typed character | [Without emphasis](#/without-emphasis) |
+| `fragment-index` | whole number | | Fragment index of the first step | [Fragment index](#/fragment-index) |
+| `typed-bold` | `true`, `false` | `false` | Bold typed code | [Styling typed code](#/typed-style) |
+| `typed-color` | CSS colour, `none` | `none` | Colour of typed code | [Whole lines](#/typed-line) |
+| `typed-highlight` | `true`, CSS colour, `none`, `false` | `none` | Background behind typed code | [Styling typed code](#/typed-style) |
+| `typed-css` | CSS declarations, `none` | `none` | Any other styling | [Whole lines](#/typed-line) |
+| `typed-scope` | `chars`, `line` | `chars` | Style what's typed, or the whole line | [Whole lines](#/typed-line) |
+| `typed-lasts` | `step`, `typing`, `always`, milliseconds | `step` | How long the style stays | [Keeping the style](#/typed-always) |
 
 Markdown after a code block [captions that version](#/captions).
 
@@ -205,6 +208,23 @@ You can configure the pause with the pause parameter - here it's `pause="1000"`
 ::: {.ct-source}
 ````markdown
 {{< include examples/_typed-line.qmd >}}
+````
+:::
+:::
+
+## Keeping the style {#typed-always}
+
+`typed-lasts="always"` keeps the style on everything typed so far, through every later step.
+
+::: {.panel-tabset}
+### Slide
+{{< include examples/_typed-always.qmd >}}
+
+### Source
+
+::: {.ct-source}
+````markdown
+{{< include examples/_typed-always.qmd >}}
 ````
 :::
 :::
