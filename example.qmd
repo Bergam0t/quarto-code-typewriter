@@ -44,6 +44,7 @@ Set these on the `.code-typewriter` div.
 | `autoplay` | `true`, `false` | `false` | Play by itself on entering the slide | [Autoplay](#/autoplay) |
 | `pause` | milliseconds | `1500` | With `autoplay`, time between versions | [Autoplay](#/autoplay) |
 | `emphasis` | `true`, `false` | `true` | Dim the lines that haven't changed | [Without emphasis](#/without-emphasis) |
+| `emphasis-lasts` | `step`, `typing`, `always`, milliseconds | `step` | How long changed lines stay undimmed | [Keeping the emphasis](#/emphasis-always) |
 | `speed` | milliseconds | `35` | Time per typed character | [Without emphasis](#/without-emphasis) |
 | `fragment-index` | whole number | | Fragment index of the first step | [Fragment index](#/fragment-index) |
 | `typed-bold` | `true`, `false` | `false` | Bold typed code | [Styling typed code](#/typed-style) |
@@ -227,6 +228,23 @@ You can configure the pause with the pause parameter - here it's `pause="1000"`
 ::: {.ct-source}
 ````markdown
 {{< include examples/_typed-always.qmd >}}
+````
+:::
+:::
+
+## Keeping the emphasis {#emphasis-always}
+
+`emphasis-lasts="always"` keeps every line changed so far at full strength; only lines that were never touched are dimmed.
+
+::: {.panel-tabset}
+### Slide
+{{< include examples/_emphasis-always.qmd >}}
+
+### Source
+
+::: {.ct-source}
+````markdown
+{{< include examples/_emphasis-always.qmd >}}
 ````
 :::
 :::

@@ -102,6 +102,7 @@ Set options on the div:
 |---|---|---|---|---|
 | `autoplay` | `true`, `false` | `false` | Play every version through automatically when the slide is entered, instead of on each step. | [Autoplay](https://bergam0t.github.io/quarto-code-typewriter/#/autoplay) |
 | `emphasis` | `true`, `false` | `true` | Dim unchanged lines while typing and afterwards, as `code-line-numbers` does. | [Without emphasis](https://bergam0t.github.io/quarto-code-typewriter/#/without-emphasis) |
+| `emphasis-lasts` | `step`, `typing`, `always`, milliseconds | `step` | How long changed lines stay at full strength while the others are dimmed. `step`: until the next version starts typing. `typing`: lines are only dimmed while characters appear. `always`: lines changed in any version so far stay at full strength. A number: every line returns to full strength that long after typing ends. | [Keeping the emphasis](https://bergam0t.github.io/quarto-code-typewriter/#/emphasis-always) |
 | `speed` | milliseconds | `35` | Time per typed character (with a little random variation). Deleting is twice as fast. | [Without emphasis](https://bergam0t.github.io/quarto-code-typewriter/#/without-emphasis) |
 | `pause` | milliseconds | `1500` | With `autoplay`, the time between versions. | [Autoplay](https://bergam0t.github.io/quarto-code-typewriter/#/autoplay) |
 | `fragment-index` | a whole number |  | The fragment index of the first step; later steps follow on from it. | [Fragment index](https://bergam0t.github.io/quarto-code-typewriter/#/fragment-index) |
@@ -122,7 +123,8 @@ To set the defaults for a whole document, use YAML. Every option but `fragment-i
 
 ```yaml
 code-typewriter:
-  emphasis: false
+  emphasis: true
+  emphasis-lasts: always
   speed: 50
   autoplay: false
   pause: 1500
@@ -142,7 +144,7 @@ By default, typed code looks like the rest of the block once it's finished. The 
 
 - Indentation is never styled, in either scope.
 - Deleted code isn't styled.
-- With `typed-lasts="always"`, the style builds up from step to step. Anything you typed earlier keeps it until it's deleted or retyped, and ← shows only what had built up by that version. With `emphasis` on, earlier typing on an unchanged line is dimmed along with the line; set `emphasis="false"` to keep it all at full strength.
+- With `typed-lasts="always"`, the style builds up from step to step. Anything you typed earlier keeps it until it's deleted or retyped, and ← shows only what had built up by that version. With `emphasis` on, earlier typing on an unchanged line is dimmed along with the line; add `emphasis-lasts="always"` to keep earlier changes at full strength too, or set `emphasis="false"` to dim nothing.
 - To turn off a document default on one block, set the option to `"none"` (or `"false"`), for example `typed-color="none"`.
 - The style is applied to each syntax token on its own, so it can override token colours. CSS that draws a box, such as borders or padding, is drawn around each token separately.
 - With a fade, colours and backgrounds fade smoothly. Other properties, such as bold, switch off at once.
