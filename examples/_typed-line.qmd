@@ -1,4 +1,4 @@
-::: {.code-typewriter typed-scope="line" typed-color="#c0392b" typed-css="font-style: italic" typed-lasts="2000"}
+::: {.code-typewriter typed-scope="line" typed-color="#DA9A9E" typed-css="font-style: italic" typed-lasts="2000"}
 ```{.python}
 def greet(name):
     return "Hello " + name

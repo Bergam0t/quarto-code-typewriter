@@ -2,7 +2,7 @@
 title: "Code Typewriter"
 subtitle: "Typing the changes between versions of a code block"
 format:
-  revealjs:
+  sammi-brand-revealjs:
     css: example.css
 filters:
   - code-typewriter

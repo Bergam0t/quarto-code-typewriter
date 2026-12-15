@@ -29,6 +29,10 @@ jobs:
       - name: Install fragment-toggle for the example
         run: quarto add bergam0t/quarto-fragment-toggle --no-prompt
 
+      # The house style, installed the same way for the same reason
+      - name: Install the brand for the example
+        run: quarto add bergam0t/quarto-sammi-brand --no-prompt
+
       - name: Render example slides
         run: quarto render example.qmd
 
