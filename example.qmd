@@ -299,3 +299,32 @@ Without an index, the typing steps take their place in document order.
 ````
 :::
 :::
+
+## Installing
+
+Add the extension to your project:
+
+```bash
+quarto add bergam0t/quarto-code-typewriter
+```
+
+Then add the filter to your document's YAML, or to `_quarto.yml`:
+
+```yaml
+filters:
+  - code-typewriter
+```
+
+To let readers switch steps off, add [fragment-toggle](https://github.com/bergam0t/quarto-fragment-toggle) too:
+
+```bash
+quarto add bergam0t/quarto-fragment-toggle
+```
+
+then list both filters:
+
+```yaml
+filters:
+  - code-typewriter
+  - fragment-toggle
+```
